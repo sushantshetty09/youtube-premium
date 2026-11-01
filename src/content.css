@@ -1,0 +1,280 @@
+/* Always Watch - Injected Styles for Floating Buttons and Overlays */
+
+.always-watch-btn-container {
+  position: absolute !important;
+  z-index: 2147483640 !important;
+  pointer-events: auto !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif !important;
+  font-size: 13px !important;
+  line-height: 1 !important;
+  transition: opacity 0.2s ease, transform 0.2s ease !important;
+  opacity: 0.85;
+}
+
+.always-watch-btn-container:hover {
+  opacity: 1 !important;
+  transform: translateY(-2px) !important;
+}
+
+.always-watch-floating-btn {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+  background: rgba(15, 23, 42, 0.88) !important;
+  color: #f8fafc !important;
+  border: 1px solid rgba(59, 130, 246, 0.5) !important;
+  border-radius: 8px !important;
+  padding: 6px 10px !important;
+  cursor: pointer !important;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.4), 0 0 10px rgba(59, 130, 246, 0.25) !important;
+  backdrop-filter: blur(8px) !important;
+  -webkit-backdrop-filter: blur(8px) !important;
+  user-select: none !important;
+  font-weight: 500 !important;
+  text-decoration: none !important;
+}
+
+.always-watch-floating-btn:hover {
+  background: rgba(30, 41, 59, 0.95) !important;
+  border-color: #3b82f6 !important;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.5), 0 0 14px rgba(59, 130, 246, 0.4) !important;
+}
+
+.always-watch-floating-btn svg {
+  width: 16px !important;
+  height: 16px !important;
+  fill: none !important;
+  stroke: #38bdf8 !important;
+  stroke-width: 2 !important;
+  stroke-linecap: round !important;
+  stroke-linejoin: round !important;
+  flex-shrink: 0 !important;
+}
+
+.always-watch-floating-btn span {
+  white-space: nowrap !important;
+}
+
+/* Light Theme button */
+.always-watch-theme-light .always-watch-floating-btn {
+  background: rgba(255, 255, 255, 0.92) !important;
+  color: #0f172a !important;
+  border: 1px solid rgba(37, 99, 235, 0.4) !important;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.15), 0 0 10px rgba(37, 99, 235, 0.2) !important;
+}
+
+.always-watch-theme-light .always-watch-floating-btn svg {
+  stroke: #2563eb !important;
+}
+
+/* Status Toast notification */
+.always-watch-toast {
+  position: fixed !important;
+  bottom: 24px !important;
+  right: 24px !important;
+  z-index: 2147483647 !important;
+  background: #0f172a !important;
+  color: #f8fafc !important;
+  border-left: 4px solid #3b82f6 !important;
+  padding: 12px 18px !important;
+  border-radius: 6px !important;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45) !important;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
+  font-size: 13px !important;
+  line-height: 1.4 !important;
+  max-width: 360px !important;
+  animation: always-watch-fade-in 0.25s ease-out !important;
+}
+
+.always-watch-toast.always-watch-toast-warn {
+  border-left-color: #f59e0b !important;
+}
+
+.always-watch-toast.always-watch-toast-error {
+  border-left-color: #ef4444 !important;
+}
+
+@keyframes always-watch-fade-in {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* In-Page Floating Window Overlay styles */
+.always-watch-overlay {
+  position: fixed !important;
+  z-index: 2147483646 !important;
+  background: #000 !important;
+  border-radius: 10px !important;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(255, 255, 255, 0.15) !important;
+  overflow: hidden !important;
+  display: flex !important;
+  flex-direction: column !important;
+  user-select: none !important;
+  box-sizing: border-box !important;
+  min-width: 220px !important;
+  min-height: 140px !important;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
+}
+
+.always-watch-overlay-header {
+  height: 36px !important;
+  background: rgba(15, 23, 42, 0.95) !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1) !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  padding: 0 10px !important;
+  cursor: move !important;
+  color: #94a3b8 !important;
+  font-size: 12px !important;
+  font-weight: 500 !important;
+}
+
+.always-watch-overlay-title {
+  display: flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+  color: #f1f5f9 !important;
+}
+
+.always-watch-overlay-title svg {
+  width: 14px !important;
+  height: 14px !important;
+  stroke: #38bdf8 !important;
+}
+
+.always-watch-overlay-actions {
+  display: flex !important;
+  align-items: center !important;
+  gap: 4px !important;
+}
+
+.always-watch-icon-btn {
+  background: transparent !important;
+  border: none !important;
+  color: #94a3b8 !important;
+  padding: 4px !important;
+  cursor: pointer !important;
+  border-radius: 4px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 24px !important;
+  height: 24px !important;
+}
+
+.always-watch-icon-btn:hover {
+  background: rgba(255, 255, 255, 0.1) !important;
+  color: #ffffff !important;
+}
+
+.always-watch-overlay-video-container {
+  flex: 1 !important;
+  position: relative !important;
+  width: 100% !important;
+  height: 100% !important;
+  background: #000 !important;
+  overflow: hidden !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+
+.always-watch-overlay-video-container video {
+  width: 100% !important;
+  height: 100% !important;
+  max-width: 100% !important;
+  max-height: 100% !important;
+  object-fit: contain !important;
+  outline: none !important;
+}
+
+.always-watch-overlay-video-container.stretch-mode video {
+  object-fit: fill !important;
+}
+
+/* Floating overlay bottom controls */
+.always-watch-overlay-controls {
+  position: absolute !important;
+  bottom: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  padding: 8px 12px !important;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.85) 0%, rgba(0, 0, 0, 0.3) 70%, transparent 100%) !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  opacity: 0 !important;
+  transition: opacity 0.2s ease !important;
+}
+
+.always-watch-overlay:hover .always-watch-overlay-controls {
+  opacity: 1 !important;
+}
+
+.always-watch-control-group {
+  display: flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+}
+
+/* Resize handles (8 directions) */
+.always-watch-resize-handle {
+  position: absolute !important;
+  z-index: 2147483647 !important;
+}
+
+.always-watch-resize-n { top: 0; left: 0; right: 0; height: 6px; cursor: n-resize; }
+.always-watch-resize-s { bottom: 0; left: 0; right: 0; height: 6px; cursor: s-resize; }
+.always-watch-resize-e { top: 0; bottom: 0; right: 0; width: 6px; cursor: e-resize; }
+.always-watch-resize-w { top: 0; bottom: 0; left: 0; width: 6px; cursor: w-resize; }
+.always-watch-resize-ne { top: 0; right: 0; width: 12px; height: 12px; cursor: ne-resize; }
+.always-watch-resize-nw { top: 0; left: 0; width: 12px; height: 12px; cursor: nw-resize; }
+.always-watch-resize-se { bottom: 0; right: 0; width: 14px; height: 14px; cursor: se-resize; }
+.always-watch-resize-sw { bottom: 0; left: 0; width: 12px; height: 12px; cursor: sw-resize; }
+
+.always-watch-resize-se::after {
+  content: '' !important;
+  position: absolute !important;
+  bottom: 3px !important;
+  right: 3px !important;
+  width: 6px !important;
+  height: 6px !important;
+  border-right: 2px solid rgba(255, 255, 255, 0.6) !important;
+  border-bottom: 2px solid rgba(255, 255, 255, 0.6) !important;
+}
+
+/* Placeholder element left in original video's spot */
+.always-watch-placeholder {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  flex-direction: column !important;
+  background: rgba(15, 23, 42, 0.9) !important;
+  color: #94a3b8 !important;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
+  font-size: 14px !important;
+  border: 2px dashed rgba(59, 130, 246, 0.4) !important;
+  border-radius: 8px !important;
+  padding: 16px !important;
+  box-sizing: border-box !important;
+  text-align: center !important;
+}
+
+.always-watch-placeholder button {
+  margin-top: 10px !important;
+  padding: 6px 14px !important;
+  background: #2563eb !important;
+  color: #fff !important;
+  border: none !important;
+  border-radius: 6px !important;
+  cursor: pointer !important;
+  font-weight: 500 !important;
+}
+
+.always-watch-placeholder button:hover {
+  background: #1d4ed8 !important;
+}
