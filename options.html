@@ -1,0 +1,37 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>Always Watch Settings</title>
+    <link rel="stylesheet" href="options.css" />
+  </head>
+  <body>
+    <main>
+      <h1>Always Watch Settings</h1>
+
+      <label>Default width (px)
+        <input id="defaultWidth" type="number" min="320" step="10" />
+      </label>
+
+      <label>Default height (px)
+        <input id="defaultHeight" type="number" min="180" step="10" />
+      </label>
+
+      <label><input id="keepAspectRatio" type="checkbox" /> Keep aspect ratio by default</label>
+      <label><input id="showFloatingButton" type="checkbox" /> Show floating button on videos</label>
+      <label><input id="autoOpenOnPlay" type="checkbox" /> Auto-open on play</label>
+      <label><input id="rememberWindowState" type="checkbox" /> Remember last window size</label>
+
+      <label>Theme
+        <select id="theme">
+          <option value="dark">Dark</option>
+          <option value="light">Light</option>
+        </select>
+      </label>
+
+      <button id="save">Save</button>
+      <p id="saved"></p>
+    </main>
+    <script src="options.js"></script>
+  </body>
+</html>
