@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Always Watch - Preferences</title>
+  <link rel="stylesheet" href="options.css">
+</head>
+<body>
+  <div class="options-container">
+    <header class="options-header">
+      <div class="logo">
+        <svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><polyline points="8 21 16 21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+        <h1>Always Watch Preferences</h1>
+      </div>
+      <p class="tagline">Configure floating window dimensions, aspect ratio controls, and website rules.</p>
+    </header>
+
+    <div class="settings-grid">
+      <!-- Section 1: Window Dimensions & Position -->
+      <div class="card">
+        <h2>Floating Window Sizing</h2>
+        <div class="form-group">
+          <label for="default-width">Default Window Width (pixels)</label>
+          <input type="number" id="default-width" min="200" max="3840" value="640">
+        </div>
+        <div class="form-group">
+          <label for="default-height">Default Window Height (pixels)</label>
+          <input type="number" id="default-height" min="150" max="2160" value="360">
+        </div>
+        <div class="checkbox-group">
+          <label>
+            <input type="checkbox" id="remember-size" checked>
+            <span>Remember last floating window size and position</span>
+          </label>
+        </div>
+        <div class="checkbox-group">
+          <label>
+            <input type="checkbox" id="keep-aspect" checked>
+            <span>Lock video aspect ratio by default (prevent distortion)</span>
+          </label>
+        </div>
+        <div class="checkbox-group">
+          <label>
+            <input type="checkbox" id="stretch-mode">
+            <span>Stretch video to completely fill floating window</span>
+          </label>
+        </div>
+      </div>
+
+      <!-- Section 2: Player & Behavior -->
+      <div class="card">
+        <h2>Player Behavior</h2>
+        <div class="checkbox-group">
+          <label>
+            <input type="checkbox" id="show-button" checked>
+            <span>Show floating "Always Watch" button near detected videos</span>
+          </label>
+        </div>
+        <div class="checkbox-group">
+          <label>
+            <input type="checkbox" id="auto-open">
+            <span>Automatically pop out video when playback begins</span>
+          </label>
+        </div>
+        <div class="form-group">
+          <label for="preferred-mode">Preferred Floating Engine</label>
+          <select id="preferred-mode">
+            <option value="auto">Auto (Document PiP &rarr; Native PiP &rarr; Overlay)</option>
+            <option value="documentPip">Document Picture-in-Picture (Custom Controls &amp; Free Resizing)</option>
+            <option value="inPageOverlay">In-Page Floating Overlay (Inside Browser Tab)</option>
+            <option value="nativePip">Standard HTML5 Picture-in-Picture</option>
+          </select>
+          <small class="help-text">Document Picture-in-Picture provides full custom controls, resizability, and stays on top outside the browser.</small>
+        </div>
+        <div class="form-group">
+          <label for="theme-select">Visual Theme</label>
+          <select id="theme-select">
+            <option value="dark">Dark Theme (Standard)</option>
+            <option value="light">Light Theme</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Section 3: Site Rules -->
+      <div class="card full-width">
+        <h2>Site Management</h2>
+        <p class="description">Specify websites where Always Watch should be disabled (e.g. video conferencing or editor sites).</p>
+        <div class="form-group">
+          <label for="disabled-sites">Disabled Domains (one per line, e.g. meet.google.com)</label>
+          <textarea id="disabled-sites" rows="4" placeholder="example.com&#10;meet.google.com"></textarea>
+        </div>
+      </div>
+    </div>
+
+    <!-- Save notification -->
+    <div class="actions-bar">
+      <button id="save-btn" class="save-btn">Save Changes</button>
+      <span id="save-status" class="save-status"></span>
+    </div>
+  </div>
+
+  <script src="options.js"></script>
+</body>
+</html>

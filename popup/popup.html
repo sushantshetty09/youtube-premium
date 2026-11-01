@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Always Watch</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="popup-container">
+    <!-- Header -->
+    <header class="popup-header">
+      <div class="logo">
+        <svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><polyline points="8 21 16 21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+        <span>Always Watch</span>
+      </div>
+      <button id="theme-toggle" class="icon-btn" title="Toggle Theme">
+        <span id="theme-icon">🌙</span>
+      </button>
+    </header>
+
+    <!-- Main Action Banner -->
+    <div class="status-card" id="status-card">
+      <div class="status-indicator">
+        <div class="status-dot" id="status-dot"></div>
+        <span id="status-text">Detecting videos...</span>
+      </div>
+      <button id="launch-btn" class="primary-btn" disabled>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><polygon points="10 8 16 12 10 16 10 8"/></svg>
+        <span>Watch in Floating Window</span>
+      </button>
+      <button id="restore-btn" class="secondary-btn" style="display: none;">
+        <span>Return to Page</span>
+      </button>
+    </div>
+
+    <!-- Quick Settings / Toggles -->
+    <div class="section-title">Quick Settings</div>
+    <div class="toggle-list">
+      <label class="toggle-row">
+        <span>Enable on this site (<span id="site-hostname">...</span>)</span>
+        <input type="checkbox" id="site-enable-toggle" checked>
+        <span class="switch"></span>
+      </label>
+
+      <label class="toggle-row">
+        <span>Show floating button on videos</span>
+        <input type="checkbox" id="button-toggle" checked>
+        <span class="switch"></span>
+      </label>
+
+      <label class="toggle-row">
+        <span>Auto-open when video plays</span>
+        <input type="checkbox" id="auto-open-toggle">
+        <span class="switch"></span>
+      </label>
+
+      <label class="toggle-row">
+        <span>Lock Aspect Ratio</span>
+        <input type="checkbox" id="aspect-toggle" checked>
+        <span class="switch"></span>
+      </label>
+    </div>
+
+    <!-- Footer links -->
+    <footer class="popup-footer">
+      <a href="#" id="open-options">More Preferences &amp; Options &rarr;</a>
+    </footer>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

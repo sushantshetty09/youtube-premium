@@ -1,0 +1,20 @@
+{
+  "name": "always-watch-extension",
+  "version": "1.0.0",
+  "description": "Chrome/Edge extension that improves video watching with floating, resizable windows",
+  "type": "module",
+  "scripts": {
+    "test": "node --test test/*.test.js"
+  },
+  "keywords": [
+    "video",
+    "picture-in-picture",
+    "document-pip",
+    "chrome-extension"
+  ],
+  "author": "Always Watch Team",
+  "license": "MIT",
+  "devDependencies": {
+    "jsdom": "^29.1.1"
+  }
+}

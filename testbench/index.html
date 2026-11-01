@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Always Watch Testbench &amp; Interactive Simulator</title>
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: #0f172a;
+      color: #f8fafc;
+      margin: 0;
+      padding: 24px;
+    }
+    header {
+      margin-bottom: 24px;
+      border-bottom: 1px solid #334155;
+      padding-bottom: 16px;
+    }
+    h1 {
+      margin: 0 0 8px 0;
+      color: #38bdf8;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+      gap: 20px;
+    }
+    .player-card {
+      background: #1e293b;
+      border-radius: 8px;
+      padding: 16px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+    }
+    .player-card h3 {
+      margin-top: 0;
+      color: #e2e8f0;
+      font-size: 16px;
+    }
+    video {
+      width: 100%;
+      height: 220px;
+      background: #000;
+      border-radius: 6px;
+      display: block;
+    }
+    .button-bar {
+      margin-top: 12px;
+      display: flex;
+      gap: 8px;
+    }
+    button {
+      background: #2563eb;
+      color: white;
+      border: none;
+      padding: 8px 14px;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #1d4ed8;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Always Watch Testbench &amp; Verification Environment</h1>
+    <p>Simulates standard HTML5 video, live sports canvas/stream emulation, and Shadow DOM player components.</p>
+  </header>
+
+  <div class="grid">
+    <!-- Test Case 1: Standard MP4 video -->
+    <div class="player-card">
+      <h3>1. Standard HTML5 Video (Simulating YouTube / Web video)</h3>
+      <video id="test-video-1" controls playsinline loop muted>
+        <source src="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4" type="video/mp4">
+      </video>
+      <div class="button-bar">
+        <button onclick="document.getElementById('test-video-1').play()">Play</button>
+        <button onclick="document.getElementById('test-video-1').pause()">Pause</button>
+      </div>
+    </div>
+
+    <!-- Test Case 2: Live Sports Stream Canvas Simulation -->
+    <div class="player-card">
+      <h3>2. Live Sports Stream Simulator (Canvas stream to Video element)</h3>
+      <video id="test-sports-video" controls playsinline autoplay muted></video>
+      <div class="button-bar">
+        <span id="sports-fps" style="font-size:12px; opacity:0.8;">Live Stream Active</span>
+      </div>
+    </div>
+
+    <!-- Test Case 3: Shadow DOM Video Player (Web Component) -->
+    <div class="player-card">
+      <h3>3. Shadow DOM Custom Player Component</h3>
+      <div id="shadow-host"></div>
+    </div>
+  </div>
+
+  <script>
+    // Setup Sports Stream Simulation via HTML5 Canvas captureStream()
+    const canvas = document.createElement('canvas');
+    canvas.width = 640;
+    canvas.height = 360;
+    const ctx = canvas.getContext('2d');
+    let frame = 0;
+
+    function drawSportsMatch() {
+      // Draw soccer/football pitch
+      ctx.fillStyle = '#15803d';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      // Pitch lines
+      ctx.strokeStyle = '#ffffff';
+      ctx.lineWidth = 3;
+      ctx.strokeRect(20, 20, canvas.width - 40, canvas.height - 40);
+      ctx.beginPath();
+      ctx.arc(canvas.width / 2, canvas.height / 2, 50, 0, Math.PI * 2);
+      ctx.moveTo(canvas.width / 2, 20);
+      ctx.lineTo(canvas.width / 2, canvas.height - 20);
+      ctx.stroke();
+
+      // Moving ball
+      const ballX = (canvas.width / 2) + Math.cos(frame * 0.05) * 120;
+      const ballY = (canvas.height / 2) + Math.sin(frame * 0.05) * 80;
+      ctx.fillStyle = '#ffffff';
+      ctx.beginPath();
+      ctx.arc(ballX, ballY, 8, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Live scoreboard banner
+      ctx.fillStyle = 'rgba(0,0,0,0.7)';
+      ctx.fillRect(30, 30, 180, 36);
+      ctx.fillStyle = '#f8fafc';
+      ctx.font = 'bold 14px sans-serif';
+      ctx.fillText('LIVE SPORTS  2 - 1', 40, 54);
+
+      frame++;
+      requestAnimationFrame(drawSportsMatch);
+    }
+    drawSportsMatch();
+
+    const sportsVideo = document.getElementById('test-sports-video');
+    try {
+      if (canvas.captureStream) {
+        sportsVideo.srcObject = canvas.captureStream(30);
+      }
+    } catch(e) {
+      console.warn('Canvas stream not available in this environment:', e);
+    }
+
+    // Setup Shadow DOM Video
+    const host = document.getElementById('shadow-host');
+    const shadow = host.attachShadow({ mode: 'open' });
+    const shadowVideo = document.createElement('video');
+    shadowVideo.controls = true;
+    shadowVideo.playsInline = true;
+    shadowVideo.muted = true;
+    shadowVideo.loop = true;
+    shadowVideo.src = 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4';
+    shadowVideo.style.width = '100%';
+    shadowVideo.style.height = '220px';
+    shadowVideo.style.background = '#000';
+    shadowVideo.style.borderRadius = '6px';
+    shadow.appendChild(shadowVideo);
+  </script>
+</body>
+</html>
